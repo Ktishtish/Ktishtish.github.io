@@ -24,11 +24,19 @@
     body {
       min-height: 100vh;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(240, 122, 42, 0.12), transparent 24%),
-        radial-gradient(circle at 88% 0%, rgba(226, 61, 61, 0.1), transparent 22%),
-        linear-gradient(#020403, #07140c 40%, #050806);
+      background: #050806;
       padding: 1.4rem 1.4rem 4rem;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -12px;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(5, 8, 6, 0.72), rgba(5, 8, 6, 0.78)),
+        url("background%20image.jpg") center / cover no-repeat;
+      filter: blur(3px);
     }
 
     .heading { font-family: var(--heading-font); }
