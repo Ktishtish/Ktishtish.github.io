@@ -32,7 +32,6 @@
       inset: -8px;
       z-index: -1;
       background: url("background%20image2.jpg") center / cover no-repeat;
-      filter: blur(2px);
     }
 
     .heading { font-family: var(--heading-font); }
@@ -89,12 +88,12 @@
     .page { max-width: 64rem; margin: 0 auto; }
 
     .glass {
-      background: rgba(5, 8, 6, 0.28);
-      border: 1px solid rgba(94, 105, 238, 0.45);
+      background: transparent;
+      border: 1px solid rgba(57, 255, 20, 0.35);
       border-radius: 18px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     .panel { padding: 1.6rem 1.5rem 1.8rem; }
