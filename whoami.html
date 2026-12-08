@@ -6,7 +6,8 @@
   <title>whoami | Keziah Tisher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Merriweather:wght@400;700&family=Montserrat:wght@400;700&family=Orbitron:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Jura:wght@500;600;900&family=Merriweather:wght@400;700&family=Montserrat:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <style>
     :root {
       --heading-font: "Montserrat", sans-serif;
@@ -14,9 +15,8 @@
       --ink: #d8ffe8;
       --ink-2: #f07a2a;
       --ink-3: #3dff8a;
-      --black: #050806;
-      --green: #1f8a4c;
-      --red: #e23d3d;
+      --color: #d8ffe8;
+      --bgColor: transparent;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,37 +52,20 @@
     }
 
     .page {
-      max-width: 52rem;
+      max-width: 70rem;
       margin: 0 auto;
     }
 
-    .title-wrap {
-      margin-bottom: 2rem;
-    }
+    .title-wrap { margin-bottom: 2rem; }
 
     .intro {
+      max-width: 52rem;
       font-size: 1.05rem;
       line-height: 1.8;
       color: #e7f7ec;
       margin-bottom: 2.6rem;
     }
 
-    .domains {
-      display: grid;
-      gap: 1.2rem;
-    }
-
-    .domain {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.55rem;
-    }
-
-    /* Colour tokens — override to re-skin the effect:
-       --ink    main text colour (defaults to currentColor)
-       --ink-2  primary accent   --ink-3  secondary accent */
-
-    /* 10 Cipher — scrambled characters decode into the word, then re-encrypt */
     .fx-decoder {
       font: 600 28px/1.2 "JetBrains Mono", monospace;
       letter-spacing: .08em;
@@ -103,50 +86,104 @@
       94%  { content: "▒#OA1Q"; }
     }
 
-    /* 19 Split-Flap — airport departure board; letters flip on their plates */
-    .fx-flap {
-      font: 600 24px/1 "JetBrains Mono", monospace;
-      letter-spacing: 0;
-      display: inline-flex;
-      gap: 3px;
-      perspective: 400px;
-      color: var(--ink);
-    }
-    .fx-flap b {
-      font-weight: inherit;
-      display: grid;
-      place-items: center;
-      width: 1.5em;
-      height: 1.9em;
-      background: linear-gradient(
-          color-mix(in srgb, var(--ink) 16%, transparent) 0 49%,
-          color-mix(in srgb, var(--ink) 8%, transparent) 51% 100%);
-      border-radius: 4px;
-      transform-origin: center;
-      animation: fx-flap 3.2s ease-in-out infinite;
-      animation-delay: calc(var(--i) * .12s);
-    }
-    @keyframes fx-flap {
-      0%, 55%, 100% { transform: rotateX(0); }
-      62% { transform: rotateX(-88deg); }
-      69% { transform: rotateX(0); }
-      74% { transform: rotateX(-25deg); }
-      79% { transform: rotateX(0); }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .fx-decoder::after {
         animation: none;
         content: "WHOAMI";
         color: var(--ink);
       }
-      .fx-flap b { animation: none; }
     }
 
-    @media (max-width: 720px) {
-      .fx-decoder { font-size: 22px; }
-      .fx-flap { transform: scale(0.78); transform-origin: left center; }
+    ul.domains {
+      --col-gap: 2rem;
+      --barH: 1rem;
+      --roleH: 2rem;
+      --flapH: 2rem;
+
+      width: min(60rem, 90%);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--col-gap);
+      padding-inline: calc(var(--col-gap) / 2);
+      justify-content: center;
+      align-items: flex-start;
+      list-style: none;
+      font-family: "Jura", sans-serif;
     }
+
+    ul.domains li {
+      width: 10em;
+      display: grid;
+      grid-template:
+        "role"
+        "icon"
+        "title"
+        "descr";
+      align-items: flex-start;
+      gap: 1rem;
+      padding-block-end: calc(var(--flapH) + 1rem);
+      text-align: center;
+      background: var(--accent-color);
+      background-image: linear-gradient(
+        rgba(0, 0, 0, 0.6) var(--roleH),
+        rgba(0, 0, 0, 0.4) calc(var(--roleH) + 0.5rem),
+        rgba(0, 0, 0, 0) calc(var(--roleH) + 0.5rem + 5rem)
+      );
+      clip-path: polygon(
+        calc(var(--col-gap) / -2 - 5px) 0,
+        calc(100% + var(--col-gap) / 2 + 5px) 0,
+        calc(100% + var(--col-gap) / 2 + 5px) calc(100% - var(--flapH)),
+        50% 100%,
+        calc(var(--col-gap) / -2 - 5px) calc(100% - var(--flapH))
+      );
+    }
+
+    ul.domains li::before {
+      content: "";
+      grid-area: role;
+      height: var(--barH);
+      width: calc(100% + var(--col-gap));
+      margin-left: calc(var(--col-gap) / -2);
+      margin-top: calc(var(--roleH) / 2 - var(--barH) / 2);
+      background: grey;
+      z-index: -1;
+      background-image: linear-gradient(
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0.2) 30%,
+        rgba(255, 255, 255, 0.1) 40%,
+        rgba(0, 0, 0, 0.1) 60%,
+        rgba(0, 0, 0, 0.2) 70%,
+        rgba(0, 0, 0, 0.4)
+      );
+    }
+
+    ul.domains li::after {
+      content: "";
+      grid-area: role;
+      background: var(--accent-color);
+      background-image: linear-gradient(
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0.2) 30%,
+        rgba(255, 255, 255, 0.1) 40%,
+        rgba(0, 0, 0, 0.1) 60%,
+        rgba(0, 0, 0, 0.2) 70%,
+        rgba(0, 0, 0, 0.4)
+      );
+      height: var(--roleH);
+    }
+
+    ul.domains li .icon,
+    ul.domains li .title,
+    ul.domains li .descr {
+      padding-inline: 1rem;
+      color: white;
+      text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+    }
+
+    ul.domains li .icon { font-size: 3rem; }
+    ul.domains li .title { font-size: 1.25rem; font-weight: 700; }
+    ul.domains li .descr { font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -164,32 +201,33 @@
       Keziah is a Cybersecurity and IT professional with an academic background in Information Security and Forensics. I have a strong interest in identifying, investigating, and mitigating cybersecurity threats while contributing to the development of secure and resilient IT environments. My experience spans Security Operations Centre (SOC) Operations, security event monitoring, alert analysis, incident investigation, network security, data protection and IT infrastructure support. I also have an interest in digital forensics, cloud security, and the intersection of technology, information security, and data protection. I'm passionate about continuous learning, hands-on technical exploration, and applying technology to solve real-world security challenges.
     </p>
 
-    <section class="domains" aria-label="Focus areas">
-      <div class="domain heading">
-        <div class="fx-flap" role="img" aria-label="SECURITY"><b aria-hidden="true" style="--i:0">S</b><b aria-hidden="true" style="--i:1">E</b><b aria-hidden="true" style="--i:2">C</b><b aria-hidden="true" style="--i:3">U</b><b aria-hidden="true" style="--i:4">R</b><b aria-hidden="true" style="--i:5">I</b><b aria-hidden="true" style="--i:6">T</b><b aria-hidden="true" style="--i:7">Y</b></div>
-        <div class="fx-flap" role="img" aria-label="OPERATIONS"><b aria-hidden="true" style="--i:0">O</b><b aria-hidden="true" style="--i:1">P</b><b aria-hidden="true" style="--i:2">E</b><b aria-hidden="true" style="--i:3">R</b><b aria-hidden="true" style="--i:4">A</b><b aria-hidden="true" style="--i:5">T</b><b aria-hidden="true" style="--i:6">I</b><b aria-hidden="true" style="--i:7">O</b><b aria-hidden="true" style="--i:8">N</b><b aria-hidden="true" style="--i:9">S</b></div>
-      </div>
-
-      <div class="domain heading">
-        <div class="fx-flap" role="img" aria-label="NETWORK"><b aria-hidden="true" style="--i:0">N</b><b aria-hidden="true" style="--i:1">E</b><b aria-hidden="true" style="--i:2">T</b><b aria-hidden="true" style="--i:3">W</b><b aria-hidden="true" style="--i:4">O</b><b aria-hidden="true" style="--i:5">R</b><b aria-hidden="true" style="--i:6">K</b></div>
-        <div class="fx-flap" role="img" aria-label="SECURITY"><b aria-hidden="true" style="--i:0">S</b><b aria-hidden="true" style="--i:1">E</b><b aria-hidden="true" style="--i:2">C</b><b aria-hidden="true" style="--i:3">U</b><b aria-hidden="true" style="--i:4">R</b><b aria-hidden="true" style="--i:5">I</b><b aria-hidden="true" style="--i:6">T</b><b aria-hidden="true" style="--i:7">Y</b></div>
-      </div>
-
-      <div class="domain heading">
-        <div class="fx-flap" role="img" aria-label="DIGITAL"><b aria-hidden="true" style="--i:0">D</b><b aria-hidden="true" style="--i:1">I</b><b aria-hidden="true" style="--i:2">G</b><b aria-hidden="true" style="--i:3">I</b><b aria-hidden="true" style="--i:4">T</b><b aria-hidden="true" style="--i:5">A</b><b aria-hidden="true" style="--i:6">L</b></div>
-        <div class="fx-flap" role="img" aria-label="FORENSICS"><b aria-hidden="true" style="--i:0">F</b><b aria-hidden="true" style="--i:1">O</b><b aria-hidden="true" style="--i:2">R</b><b aria-hidden="true" style="--i:3">E</b><b aria-hidden="true" style="--i:4">N</b><b aria-hidden="true" style="--i:5">S</b><b aria-hidden="true" style="--i:6">I</b><b aria-hidden="true" style="--i:7">C</b><b aria-hidden="true" style="--i:8">S</b></div>
-      </div>
-
-      <div class="domain heading">
-        <div class="fx-flap" role="img" aria-label="CLOUD"><b aria-hidden="true" style="--i:0">C</b><b aria-hidden="true" style="--i:1">L</b><b aria-hidden="true" style="--i:2">O</b><b aria-hidden="true" style="--i:3">U</b><b aria-hidden="true" style="--i:4">D</b></div>
-        <div class="fx-flap" role="img" aria-label="SECURITY"><b aria-hidden="true" style="--i:0">S</b><b aria-hidden="true" style="--i:1">E</b><b aria-hidden="true" style="--i:2">C</b><b aria-hidden="true" style="--i:3">U</b><b aria-hidden="true" style="--i:4">R</b><b aria-hidden="true" style="--i:5">I</b><b aria-hidden="true" style="--i:6">T</b><b aria-hidden="true" style="--i:7">Y</b></div>
-      </div>
-
-      <div class="domain heading">
-        <div class="fx-flap" role="img" aria-label="DATA"><b aria-hidden="true" style="--i:0">D</b><b aria-hidden="true" style="--i:1">A</b><b aria-hidden="true" style="--i:2">T</b><b aria-hidden="true" style="--i:3">A</b></div>
-        <div class="fx-flap" role="img" aria-label="PROTECTION"><b aria-hidden="true" style="--i:0">P</b><b aria-hidden="true" style="--i:1">R</b><b aria-hidden="true" style="--i:2">O</b><b aria-hidden="true" style="--i:3">T</b><b aria-hidden="true" style="--i:4">E</b><b aria-hidden="true" style="--i:5">C</b><b aria-hidden="true" style="--i:6">T</b><b aria-hidden="true" style="--i:7">I</b><b aria-hidden="true" style="--i:8">O</b><b aria-hidden="true" style="--i:9">N</b></div>
-      </div>
-    </section>
+    <ul class="domains">
+      <li style="--accent-color: #1f8a4c">
+        <div class="icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="title">Security Operations</div>
+        <div class="descr">SOC monitoring, alert analysis, and incident investigation.</div>
+      </li>
+      <li style="--accent-color: #0d6e3f">
+        <div class="icon" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="title">Network Security</div>
+        <div class="descr">Protecting infrastructure and traffic from compromise.</div>
+      </li>
+      <li style="--accent-color: #f07a2a">
+        <div class="icon" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></div>
+        <div class="title">Digital Forensics</div>
+        <div class="descr">Investigating incidents and tracing how they unfolded.</div>
+      </li>
+      <li style="--accent-color: #178a6b">
+        <div class="icon" aria-hidden="true"><i class="fa-solid fa-cloud"></i></div>
+        <div class="title">Cloud Security</div>
+        <div class="descr">Securing cloud services and identity in modern estates.</div>
+      </li>
+      <li style="--accent-color: #e23d3d">
+        <div class="icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></div>
+        <div class="title">Data Protection</div>
+        <div class="descr">Privacy, handling, and safeguarding of sensitive data.</div>
+      </li>
+    </ul>
   </main>
 </body>
 </html>
