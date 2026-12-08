@@ -7,15 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Merriweather:wght@400;700&family=Roboto:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,700&display=swap" rel="stylesheet">
   <style>
     :root {
       --heading-font: "Roboto", sans-serif;
-      --body-font: "Merriweather", serif;
+      --body-font: "Switzer", sans-serif;
       --ink: #d8ffe8;
       --ink-2: #f07a2a;
       --ink-3: #3dff8a;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       min-height: 100vh;
       color: #d8ffe8;
@@ -23,6 +26,7 @@
       font-family: "JetBrains Mono", monospace;
       padding: 1.4rem 1.4rem 4rem;
     }
+
     body::before {
       content: "";
       position: fixed;
@@ -30,14 +34,17 @@
       z-index: -1;
       background: url("background%20image2.jpg") center / cover no-repeat;
     }
+
     .heading { font-family: var(--heading-font); }
     .body-text { font-family: var(--body-font); }
+
     header {
       display: flex;
       justify-content: space-between;
       gap: 1rem;
       margin-bottom: 2.4rem;
     }
+
     header a.home-link {
       color: var(--ink-3);
       font-family: "Share Tech Mono", monospace;
@@ -46,6 +53,7 @@
       text-transform: uppercase;
       font-size: 0.78rem;
     }
+
     a.close {
       position: relative;
       overflow: hidden;
@@ -64,6 +72,7 @@
       background: rgba(5, 8, 6, 0.28);
       transition: transform .15s ease;
     }
+
     a.close::after {
       content: "";
       position: absolute;
@@ -72,16 +81,21 @@
       transform: translateX(-120%);
       transition: transform .65s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     a.close:hover::after { transform: translateX(220%); }
     a.close:active { transform: scale(0.97); }
+
     .page { max-width: 64rem; margin: 0 auto; }
+
     .glass {
       background: transparent;
       border: 1px solid rgba(61, 255, 138, 0.35);
       border-radius: 18px;
     }
+
     .panel { padding: 1.6rem 1.5rem 1.8rem; }
     .title-wrap { margin-bottom: 1.4rem; }
+
     .intro {
       max-width: 52rem;
       font-size: 1.05rem;
@@ -89,6 +103,7 @@
       color: var(--ink);
       margin-bottom: 1.8rem;
     }
+
     .fx-decoder {
       font: 600 28px/1.2 "JetBrains Mono", monospace;
       letter-spacing: .08em;
@@ -108,26 +123,30 @@
       88%  { content: "W3O0*I"; color: var(--ink-3); }
       94%  { content: "▒#OA1Q"; }
     }
+
     .focus {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.85rem;
+      gap: 0.55rem;
     }
+
     .fx-negative {
       position: relative;
-      font: 700 28px/1.2 "Roboto", sans-serif;
+      font: 700 16px/1.3 "Roboto", sans-serif;
       letter-spacing: .06em;
       color: transparent;
       background: linear-gradient(100deg, #f4efe4, #f07a2a 42%, #e23d3d);
       -webkit-background-clip: text;
       background-clip: text;
-      padding: .18em .22em;
+      padding: .12em .16em;
     }
     .fx-negative::after {
       content: "";
       position: absolute;
-      top: 0; bottom: 0; left: 0;
+      top: 0;
+      bottom: 0;
+      left: 0;
       width: 34%;
       background: #e23d3d;
       mix-blend-mode: difference;
@@ -137,9 +156,15 @@
       0%   { left: 0; transform: translateX(0); }
       100% { left: 100%; transform: translateX(-100%); }
     }
+
     @media (prefers-reduced-motion: reduce) {
       .fx-decoder::after { animation: none; content: "WHOAMI"; color: var(--ink); }
       .fx-negative::after { animation: none; }
+    }
+
+    @media (max-width: 720px) {
+      .fx-decoder { font-size: 18px; }
+      .fx-negative { font-size: 14px; }
     }
   </style>
 </head>
@@ -148,14 +173,17 @@
     <a class="home-link" href="index.html">Home</a>
     <a class="close" href="index.html" aria-label="Close and return home">×</a>
   </header>
+
   <main class="page">
     <section class="glass panel">
       <div class="title-wrap">
         <div class="fx-decoder" role="img" aria-label="WHOAMI"></div>
       </div>
+
       <p class="body-text intro">
         Keziah is a Cybersecurity and IT professional with an academic background in Information Security and Forensics. I have a strong interest in identifying, investigating, and mitigating cybersecurity threats while contributing to the development of secure and resilient IT environments. My experience spans Security Operations Centre (SOC) Operations, security event monitoring, alert analysis, incident investigation, network security, data protection and IT infrastructure support. I also have an interest in digital forensics, cloud security, and the intersection of technology, information security, and data protection. I'm passionate about continuous learning, hands-on technical exploration, and applying technology to solve real-world security challenges.
       </p>
+
       <div class="focus" aria-label="Focus areas">
         <div class="fx-negative">SECURITY OPERATIONS</div>
         <div class="fx-negative">NETWORK SECURITY</div>
