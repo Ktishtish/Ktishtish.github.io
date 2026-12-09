@@ -18,14 +18,18 @@
     .btn { font: 600 12px "Share Tech Mono", monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 10px 14px; margin: 4px; border: 1px solid #050806; border-radius: 8px; background: #d8ffe8; color: #050806; }
     .btn:is(:hover,:focus-visible), .btn[aria-current="page"] { background: var(--green-neon); }
     main { position: relative; z-index: 2; width: min(64rem, 94vw); margin: 0 auto 4rem; }
-    h1 { font-family: Orbitron, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--green-neon); font-size: clamp(1.15rem, 3vw, 1.6rem); }
-    .badge-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; max-width: 900px; margin: 28px auto; background: #07140c; padding: 30px; border-radius: 24px; border: 1px solid rgba(61,255,138,.25); }
-    .shimmer-badge { position: relative; background: #0b1f14; border: 1px solid rgba(61,255,138,.35); border-radius: 16px; min-height: 280px; overflow: hidden; cursor: pointer; text-decoration: none; color: var(--ink); transition: transform .3s ease, border-color .3s ease; }
-    .badge-content { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; padding: 12px; text-align: center; font-size: .78rem; }
-    .badge-content img { width: 88px; height: 88px; object-fit: contain; }
-    .shimmer-badge::before { content: ""; position: absolute; top: 0; left: -150%; width: 100%; height: 100%; background: linear-gradient(120deg, transparent 30%, rgba(61,255,138,.15) 40%, rgba(240,122,42,.45) 50%, rgba(61,255,138,.15) 60%, transparent 70%); transform: skewX(-20deg); pointer-events: none; }
-    .shimmer-badge:hover { transform: translateY(-4px); border-color: var(--green-neon); }
-    .shimmer-badge:hover::before { left: 150%; transition: left .6s ease-in-out; }
+    h1 { font-family: Orbitron, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--green-neon); font-size: clamp(1.15rem, 3vw, 1.6rem); text-align: center; }
+    .badge-shelf { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; max-width: 800px; margin: 50px auto; }
+    .floating-badge { width: 150px; height: 150px; background: #0b1f14; color: var(--ink); border: 1px solid rgba(61,255,138,.45); border-radius: 50%; box-shadow: 0 8px 20px rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; text-align: center; text-decoration: none; font-size: .72rem; line-height: 1.35; padding: 16px; transition: transform .3s cubic-bezier(.175,.885,.32,1.275), box-shadow .3s ease; animation: floatMotion 4s ease-in-out infinite; }
+    .floating-badge:nth-child(even) { animation-duration: 4.5s; animation-delay: -1s; }
+    .floating-badge:nth-child(3n) { animation-duration: 3.8s; animation-delay: -2s; }
+    @keyframes floatMotion { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .floating-badge:hover { animation-play-state: paused; transform: scale(1.2) translateY(-5px); box-shadow: 0 15px 30px rgba(61,255,138,.28); cursor: pointer; }
+    .floating-badge img { width: 72px; height: 72px; object-fit: contain; }
+    .floating-badge .label { display: block; margin-top: 6px; }
+    .credly { padding: 0; }
+    .credly [data-share-badge-id] { transform: scale(.55); transform-origin: center top; }
+    @media (prefers-reduced-motion: reduce) { .floating-badge { animation: none; } }
   </style>
 </head>
 <body>
@@ -43,13 +47,14 @@
   <main>
     <h1>Badges</h1>
     <div class="badge-shelf">
-      <a class="shimmer-badge" href="https://credentials.academy.itu.int/2006f28a-b34b-40bd-9259-9607f74bc238#acc.U1jw5Gte" target="_blank" rel="noopener"><div class="badge-content">National cybersecurity strategy<br>ITU Academy</div></a>
-      <a class="shimmer-badge" href="https://app.letsdefend.io/my-rewards/detail/7c0a8211-e3f2-4fba-8de0-ee287eed97bb" target="_blank" rel="noopener"><div class="badge-content"><img src="https://app.letsdefend.io/images/hb_logo.svg" alt="LetsDefend">LetsDefend<br>SOC Member</div></a>
-      <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9f32fc8e-21c1-4757-b96a-e9969f7e8c9e" data-share-badge-host="https://www.credly.com"></div>CCNA Enterprise</div></div>
-      <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="0ffe6e51-1ddc-4fe4-9bda-7c7b15e62a06" data-share-badge-host="https://www.credly.com"></div>CCNA Intro to Networks</div></div>
-      <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="f56126aa-7f36-45fd-8545-b163183ddc68" data-share-badge-host="https://www.credly.com"></div>CCNA Switching</div></div>
-      <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d58002b2-4dab-47d3-9194-e769f8671c39" data-share-badge-host="https://www.credly.com"></div>Networking Essentials</div></div>
-      <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d9069bce-6560-4eba-a3b2-47c3c6e025ab" data-share-badge-host="https://www.credly.com"></div>McKinsey Forward</div></div>
+      <a class="floating-badge" href="https://credentials.academy.itu.int/2006f28a-b34b-40bd-9259-9607f74bc238#acc.U1jw5Gte" target="_blank" rel="noopener">National cybersecurity strategy<span class="label">ITU Academy</span></a>
+      <a class="floating-badge" href="https://app.letsdefend.io/my-rewards/detail/7c0a8211-e3f2-4fba-8de0-ee287eed97bb" target="_blank" rel="noopener"><img src="https://app.letsdefend.io/images/hb_logo.svg" alt="LetsDefend"><span class="label">SOC Member</span></a>
+      <a class="floating-badge" href="https://tryhackme.com/tisherugangu/badges/logging-legend?utm_campaign=social_share&amp;utm_medium=social&amp;utm_content=badge&amp;utm_source=copy&amp;share_date=2026-12-09&amp;sharerId=66cf2a5ba0d5242037c5f620" target="_blank" rel="noopener">TryHackMe<span class="label">Logging Legend</span></a>
+      <div class="floating-badge credly"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9f32fc8e-21c1-4757-b96a-e9969f7e8c9e" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="floating-badge credly"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="0ffe6e51-1ddc-4fe4-9bda-7c7b15e62a06" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="floating-badge credly"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="f56126aa-7f36-45fd-8545-b163183ddc68" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="floating-badge credly"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d58002b2-4dab-47d3-9194-e769f8671c39" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="floating-badge credly"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d9069bce-6560-4eba-a3b2-47c3c6e025ab" data-share-badge-host="https://www.credly.com"></div></div>
     </div>
   </main>
   <script async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
