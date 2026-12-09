@@ -39,35 +39,64 @@
       background: #d8ffe8; color: #050806; white-space: nowrap;
     }
     .btn:is(:hover, :focus-visible), .btn[aria-current="page"] { background: var(--green-neon); }
-    main { position: relative; z-index: 2; width: min(52rem, 94vw); margin: 0 auto 4rem; }
+    main { position: relative; z-index: 2; width: min(68rem, 94vw); margin: 0 auto 4rem; }
     h1 {
       font-family: Orbitron, sans-serif;
       font-size: clamp(1.2rem, 3.4vw, 1.8rem);
       letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--green-neon); margin: 0.4rem 0 1.4rem;
+      color: var(--green-neon); margin: 0.4rem 0 1rem;
     }
-    .certs { list-style: none; display: grid; gap: 0.8rem; }
-    .cert {
+    .filmstrip-container { overflow: hidden; width: 100%; padding: 28px 0 36px; }
+    .filmstrip-track {
+      display: flex; gap: 20px; width: max-content;
+      animation: scrollTrack 40s linear infinite;
+    }
+    .filmstrip-container:hover .filmstrip-track { animation-play-state: paused; }
+    .cert-node {
+      width: 280px; min-height: 180px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1rem;
+      background: rgba(5, 8, 6, 0.82);
+      color: var(--ink);
       border: 1px solid rgba(61, 255, 138, 0.45);
-      border-radius: 12px;
-      background: rgba(5, 8, 6, 0.78);
-      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
     }
-    .cert-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 0.9rem 1rem;
+    .filmstrip-track:hover .cert-node { opacity: 0.45; }
+    .filmstrip-track .cert-node:hover {
+      opacity: 1; transform: scale(1.08);
+      border-color: var(--orange);
+      box-shadow: 0 10px 25px rgba(240, 122, 42, 0.28);
+    }
+    .cert-node strong {
+      font-family: Orbitron, sans-serif;
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.04em; line-height: 1.45;
     }
     .view {
-      flex: 0 0 auto;
+      align-self: flex-start;
       font-family: "Share Tech Mono", monospace;
       font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
       color: #050806; background: var(--green-neon);
       border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer;
     }
-    .view:hover, .cert.is-open .view { background: var(--orange); }
-    .frame { display: none; height: 78vh; background: #fff; }
-    .cert.is-open .frame { display: block; }
-    .frame iframe { width: 100%; height: 100%; border: 0; }
+    .view:hover, .cert-node.is-open .view { background: var(--orange); }
+    @keyframes scrollTrack {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .viewer {
+      display: none; height: 78vh; margin-top: 0.4rem;
+      border: 1px solid rgba(61, 255, 138, 0.45);
+      border-radius: 12px; overflow: hidden; background: #fff;
+    }
+    .viewer.is-open { display: block; }
+    .viewer iframe { width: 100%; height: 100%; border: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .filmstrip-container { overflow-x: auto; }
+      .filmstrip-track { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -84,41 +113,59 @@
   </header>
   <main>
     <h1>Completion Certificates</h1>
-    <ul class="certs">
-      <li class="cert"><div class="cert-row"><span>CCNA: Introduction to Networks</span><button class="view" type="button" data-src="certificates/CCNA-_Introduction_to_Networks.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>CCNA II</span><button class="view" type="button" data-src="certificates/KeziahTisher-CCNA%20II.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>CCNA III</span><button class="view" type="button" data-src="certificates/KeziahTisher-CCNA%20III.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Network Setup</span><button class="view" type="button" data-src="certificates/KeziahTisher-Network%20Setup.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Networking Essentials</span><button class="view" type="button" data-src="certificates/Networking_Essentials_certificate.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Fortinet Cybersecurity and Cloud Fundamentals</span><button class="view" type="button" data-src="certificates/Fortinet%20Cybersecurity%20and%20Cloud%20Fundamentals%201.0.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>CyberHer Africa SOC Operations</span><button class="view" type="button" data-src="certificates/CyberHer%20Africa%20SOC%20Operations.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Security Analyst Cyber Shujaa</span><button class="view" type="button" data-src="certificates/SECURITY%20ANALYST%20CYBER%20SHUJAA.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Data Protection</span><button class="view" type="button" data-src="certificates/DATA%20PROTECTION%20CERTIFICATE.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Data Governance</span><button class="view" type="button" data-src="certificates/Data%20Governance%20Certificate.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Coursera Technical Support Fundamentals</span><button class="view" type="button" data-src="certificates/Coursera%20Technical%20support%20Fundamentals.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Coursera Technical Fundamentals</span><button class="view" type="button" data-src="certificates/technical%20fundamentals%20coursera.pdf">View</button></div><div class="frame"></div></li>
-      <li class="cert"><div class="cert-row"><span>Coursera Bits and Bytes</span><button class="view" type="button" data-src="certificates/bits%20and%20bytes%20coursera.pdf">View</button></div><div class="frame"></div></li>
-    </ul>
+    <div class="filmstrip-container">
+      <div class="filmstrip-track" id="track"></div>
+    </div>
+    <div class="viewer" id="viewer"></div>
   </main>
   <script>
-    document.querySelectorAll(".view").forEach((button) => {
-      button.addEventListener("click", () => {
-        const card = button.closest(".cert");
-        const open = card.classList.contains("is-open");
-        document.querySelectorAll(".cert.is-open").forEach((item) => {
-          item.classList.remove("is-open");
-          item.querySelector(".frame").replaceChildren();
-          item.querySelector(".view").textContent = "View";
+    const certs = [
+      ["CCNA: Introduction to Networks", "certificates/CCNA-_Introduction_to_Networks.pdf"],
+      ["CCNA II", "certificates/KeziahTisher-CCNA%20II.pdf"],
+      ["CCNA III", "certificates/KeziahTisher-CCNA%20III.pdf"],
+      ["Network Setup", "certificates/KeziahTisher-Network%20Setup.pdf"],
+      ["Networking Essentials", "certificates/Networking_Essentials_certificate.pdf"],
+      ["Fortinet Cybersecurity and Cloud Fundamentals", "certificates/Fortinet%20Cybersecurity%20and%20Cloud%20Fundamentals%201.0.pdf"],
+      ["CyberHer Africa SOC Operations", "certificates/CyberHer%20Africa%20SOC%20Operations.pdf"],
+      ["Security Analyst Cyber Shujaa", "certificates/SECURITY%20ANALYST%20CYBER%20SHUJAA.pdf"],
+      ["Data Protection", "certificates/DATA%20PROTECTION%20CERTIFICATE.pdf"],
+      ["Data Governance", "certificates/Data%20Governance%20Certificate.pdf"],
+      ["Coursera Technical Support Fundamentals", "certificates/Coursera%20Technical%20support%20Fundamentals.pdf"],
+      ["Coursera Technical Fundamentals", "certificates/technical%20fundamentals%20coursera.pdf"],
+      ["Coursera Bits and Bytes", "certificates/bits%20and%20bytes%20coursera.pdf"]
+    ];
+    const track = document.getElementById("track");
+    const viewer = document.getElementById("viewer");
+    function card(name, src, hidden) {
+      const node = document.createElement("article");
+      node.className = "cert-node";
+      if (hidden) node.setAttribute("aria-hidden", "true");
+      const title = document.createElement("strong");
+      title.textContent = name;
+      const button = document.createElement("button");
+      button.className = "view";
+      button.type = "button";
+      button.textContent = "View";
+      if (!hidden) {
+        button.addEventListener("click", () => {
+          track.querySelectorAll(".cert-node").forEach((item) => item.classList.remove("is-open"));
+          node.classList.add("is-open");
+          viewer.classList.add("is-open");
+          viewer.replaceChildren();
+          const frame = document.createElement("iframe");
+          frame.src = src + "#view=FitH";
+          frame.title = name;
+          viewer.append(frame);
+          viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
-        if (open) return;
-        const frame = document.createElement("iframe");
-        frame.src = button.dataset.src + "#view=FitH";
-        frame.title = card.querySelector("span").textContent;
-        card.querySelector(".frame").append(frame);
-        card.classList.add("is-open");
-        button.textContent = "Close";
-      });
-    });
+      } else {
+        button.tabIndex = -1;
+      }
+      node.append(title, button);
+      return node;
+    }
+    certs.forEach(([name, src]) => track.append(card(name, src, false)));
+    certs.forEach(([name, src]) => track.append(card(name, src, true)));
   </script>
 </body>
 </html>
