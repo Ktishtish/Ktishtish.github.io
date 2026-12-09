@@ -1,1 +1,64 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badges | Keziah Tisher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root { --black: #050806; --green-neon: #3dff8a; --orange: #f07a2a; --ink: #d8ffe8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; color: var(--ink); font-family: "Share Tech Mono", monospace; background: var(--black); }
+    .landscape { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle at 18% 18%, rgba(240,122,42,.16), transparent 22%),
+        linear-gradient(#020403 0%, #07140c 58%, #050806 100%); }
+    header { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 1.4rem 1.6rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+    .btn { font: 600 12px "Share Tech Mono", monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+      padding: 10px 14px; margin: 4px; border: 1px solid #050806; border-radius: 8px; background: #d8ffe8; color: #050806; }
+    .btn:is(:hover,:focus-visible), .btn[aria-current="page"] { background: var(--green-neon); }
+    main { position: relative; z-index: 2; width: min(64rem, 94vw); margin: 0 auto 4rem; }
+    h1 { font-family: Orbitron, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--green-neon); font-size: clamp(1.15rem, 3vw, 1.6rem); margin-bottom: 1.2rem; }
+    .badge-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .badge-item { background: rgba(5,8,6,.82); border: 1px solid rgba(61,255,138,.4); border-radius: 14px; min-height: 180px; display: grid; place-items: center; padding: 12px; }
+    .badge-item.featured { grid-column: span 2; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 1.2rem; text-decoration: none; color: var(--ink); }
+    .badge-item.featured:hover { border-color: var(--orange); }
+    .badge-info h3 { font-family: Orbitron, sans-serif; font-size: .95rem; font-weight: 500; margin-bottom: .4rem; }
+    .badge-info p { color: var(--orange); font-size: .75rem; }
+    @media (max-width: 800px) { .badge-bento { grid-template-columns: 1fr 1fr; } .badge-item.featured { grid-column: span 2; } }
+  </style>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true"></div>
+  <header>
+    <nav aria-label="Primary">
+      <a class="btn" href="index.html">/cd home</a>
+      <a class="btn" href="whoami.html">whoami</a>
+      <a class="btn" href="badges.html" aria-current="page">Badges</a>
+      <a class="btn" href="attendance.html">Completion Certificates</a>
+      <a class="btn" href="projects.html">Projects</a>
+      <a class="btn" href="walkthroughs.html">Walkthroughs</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Badges</h1>
+    <div class="badge-bento">
+      <a class="badge-item featured" href="https://credentials.academy.itu.int/2006f28a-b34b-40bd-9259-9607f74bc238#acc.U1jw5Gte" target="_blank" rel="noopener">
+        <div class="badge-info"><h3>National cybersecurity strategy</h3><p>ITU Academy · lifecycle and implementation</p></div>
+      </a>
+      <a class="badge-item featured" href="https://app.letsdefend.io/my-rewards/detail/7c0a8211-e3f2-4fba-8de0-ee287eed97bb" target="_blank" rel="noopener">
+        <div class="badge-info"><h3>LetsDefend SOC Member</h3><p>Issued badge</p></div>
+      </a>
+      <div class="badge-item"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9f32fc8e-21c1-4757-b96a-e9969f7e8c9e" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="badge-item"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="0ffe6e51-1ddc-4fe4-9bda-7c7b15e62a06" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="badge-item"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="f56126aa-7f36-45fd-8545-b163183ddc68" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="badge-item"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d58002b2-4dab-47d3-9194-e769f8671c39" data-share-badge-host="https://www.credly.com"></div></div>
+      <div class="badge-item"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d9069bce-6560-4eba-a3b2-47c3c6e025ab" data-share-badge-host="https://www.credly.com"></div></div>
+    </div>
+  </main>
+  <script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
+</body>
+</html>
