@@ -33,28 +33,34 @@
       letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-neon); margin: 0.4rem 0 1.2rem;
     }
     .bento-container {
-      display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 160px;
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 180px;
       gap: 15px; max-width: 900px; margin: 0 auto;
     }
     .bento-item.featured-wide { grid-column: span 2; }
     .bento-item.featured-tall { grid-row: span 2; }
     .bento-item {
-      position: relative; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 1rem; background: rgba(5, 8, 6, 0.82); color: var(--ink);
-      border: 1px solid rgba(61, 255, 138, 0.4); border-radius: 14px; overflow: hidden;
+      position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+      background: #fff; border-radius: 14px; overflow: hidden;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-      transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.3s ease;
     }
-    .bento-item:hover {
-      transform: translateY(-5px); border-color: var(--orange);
-      box-shadow: 0 12px 24px rgba(240, 122, 42, 0.22); z-index: 2;
+    .bento-item:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(240, 122, 42, 0.28); z-index: 2; }
+    .preview { position: absolute; inset: 0; background: #fff; pointer-events: none; overflow: hidden; }
+    .preview iframe {
+      width: 220%; height: 220%; border: 0; transform: scale(0.45); transform-origin: top center;
+      pointer-events: none;
     }
-    .bento-item strong { font-family: Orbitron, sans-serif; font-size: 0.82rem; font-weight: 500; line-height: 1.4; }
+    .shade {
+      position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 0.6rem; padding: 0.7rem;
+      background: linear-gradient(transparent, rgba(5, 8, 6, 0.88) 55%);
+    }
+    .shade strong { font-family: Orbitron, sans-serif; font-size: 0.72rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
     .view {
-      align-self: flex-start; font-family: "Share Tech Mono", monospace;
+      flex: 0 0 auto; font-family: "Share Tech Mono", monospace;
       font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
       color: #050806; background: var(--green-neon); border: 0; border-radius: 8px;
-      padding: 8px 14px; cursor: pointer;
+      padding: 8px 12px; cursor: pointer;
     }
     .bento-item.is-open .view, .view:hover { background: var(--orange); }
     .viewer {
@@ -64,7 +70,7 @@
     .viewer.is-open { display: block; }
     .viewer iframe { width: 100%; height: 100%; border: 0; }
     @media (max-width: 720px) {
-      .bento-container { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+      .bento-container { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
       .bento-item.featured-wide { grid-column: span 2; }
     }
   </style>
@@ -107,6 +113,15 @@
     certs.forEach(([name, src, feature]) => {
       const item = document.createElement("article");
       item.className = "bento-item " + feature;
+      const preview = document.createElement("div");
+      preview.className = "preview";
+      const thumb = document.createElement("iframe");
+      thumb.src = src + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
+      thumb.title = "";
+      thumb.tabIndex = -1;
+      preview.append(thumb);
+      const shade = document.createElement("div");
+      shade.className = "shade";
       const title = document.createElement("strong");
       title.textContent = name;
       const button = document.createElement("button");
@@ -124,7 +139,8 @@
         viewer.append(frame);
         viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
-      item.append(title, button);
+      shade.append(title, button);
+      item.append(preview, shade);
       grid.append(item);
     });
   </script>
