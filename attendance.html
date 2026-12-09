@@ -8,19 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --black: #050806;
-      --green-neon: #3dff8a;
-      --orange: #f07a2a;
-      --ink: #d8ffe8;
-    }
+    :root { --black: #050806; --green-neon: #3dff8a; --orange: #f07a2a; --ink: #d8ffe8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      color: var(--ink);
-      font-family: "Share Tech Mono", monospace;
-      background: var(--black);
-    }
+    body { min-height: 100vh; color: var(--ink); font-family: "Share Tech Mono", monospace; background: var(--black); }
     .landscape {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
@@ -31,71 +21,51 @@
     header { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 1.4rem 1.6rem; }
     nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
     .btn {
-      font-family: "Share Tech Mono", monospace;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none;
-      padding: 10px 14px; margin: 4px;
-      border: 1px solid #050806; border-radius: 8px;
+      font-family: "Share Tech Mono", monospace; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+      padding: 10px 14px; margin: 4px; border: 1px solid #050806; border-radius: 8px;
       background: #d8ffe8; color: #050806; white-space: nowrap;
     }
     .btn:is(:hover, :focus-visible), .btn[aria-current="page"] { background: var(--green-neon); }
-    main { position: relative; z-index: 2; width: min(68rem, 94vw); margin: 0 auto 4rem; }
+    main { position: relative; z-index: 2; width: min(58rem, 94vw); margin: 0 auto 4rem; }
     h1 {
-      font-family: Orbitron, sans-serif;
-      font-size: clamp(1.2rem, 3.4vw, 1.8rem);
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--green-neon); margin: 0.4rem 0 1rem;
+      font-family: Orbitron, sans-serif; font-size: clamp(1.2rem, 3.4vw, 1.8rem);
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-neon); margin: 0.4rem 0 1.2rem;
     }
-    .filmstrip-container { overflow: hidden; width: 100%; padding: 28px 0 36px; }
-    .filmstrip-track {
-      display: flex; gap: 20px; width: max-content;
-      animation: scrollTrack 40s linear infinite;
+    .bento-container {
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 160px;
+      gap: 15px; max-width: 900px; margin: 0 auto;
     }
-    .filmstrip-container:hover .filmstrip-track { animation-play-state: paused; }
-    .cert-node {
-      width: 280px; min-height: 180px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 1rem;
-      background: rgba(5, 8, 6, 0.82);
-      color: var(--ink);
-      border: 1px solid rgba(61, 255, 138, 0.45);
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
+    .bento-item.featured-wide { grid-column: span 2; }
+    .bento-item.featured-tall { grid-row: span 2; }
+    .bento-item {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1rem; background: rgba(5, 8, 6, 0.82); color: var(--ink);
+      border: 1px solid rgba(61, 255, 138, 0.4); border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .filmstrip-track:hover .cert-node { opacity: 0.45; }
-    .filmstrip-track .cert-node:hover {
-      opacity: 1; transform: scale(1.08);
-      border-color: var(--orange);
-      box-shadow: 0 10px 25px rgba(240, 122, 42, 0.28);
+    .bento-item:hover {
+      transform: translateY(-5px); border-color: var(--orange);
+      box-shadow: 0 12px 24px rgba(240, 122, 42, 0.22); z-index: 2;
     }
-    .cert-node strong {
-      font-family: Orbitron, sans-serif;
-      font-size: 0.82rem; font-weight: 500;
-      letter-spacing: 0.04em; line-height: 1.45;
-    }
+    .bento-item strong { font-family: Orbitron, sans-serif; font-size: 0.82rem; font-weight: 500; line-height: 1.4; }
     .view {
-      align-self: flex-start;
-      font-family: "Share Tech Mono", monospace;
+      align-self: flex-start; font-family: "Share Tech Mono", monospace;
       font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-      color: #050806; background: var(--green-neon);
-      border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+      color: #050806; background: var(--green-neon); border: 0; border-radius: 8px;
+      padding: 8px 14px; cursor: pointer;
     }
-    .view:hover, .cert-node.is-open .view { background: var(--orange); }
-    @keyframes scrollTrack {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    .bento-item.is-open .view, .view:hover { background: var(--orange); }
     .viewer {
-      display: none; height: 78vh; margin-top: 0.4rem;
-      border: 1px solid rgba(61, 255, 138, 0.45);
-      border-radius: 12px; overflow: hidden; background: #fff;
+      display: none; height: 78vh; max-width: 900px; margin: 1.2rem auto 0;
+      border: 1px solid rgba(61, 255, 138, 0.45); border-radius: 14px; overflow: hidden; background: #fff;
     }
     .viewer.is-open { display: block; }
     .viewer iframe { width: 100%; height: 100%; border: 0; }
-    @media (prefers-reduced-motion: reduce) {
-      .filmstrip-container { overflow-x: auto; }
-      .filmstrip-track { animation: none; }
+    @media (max-width: 720px) {
+      .bento-container { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+      .bento-item.featured-wide { grid-column: span 2; }
     }
   </style>
 </head>
@@ -113,59 +83,50 @@
   </header>
   <main>
     <h1>Completion Certificates</h1>
-    <div class="filmstrip-container">
-      <div class="filmstrip-track" id="track"></div>
-    </div>
+    <div class="bento-container" id="grid"></div>
     <div class="viewer" id="viewer"></div>
   </main>
   <script>
     const certs = [
-      ["CCNA: Introduction to Networks", "certificates/CCNA-_Introduction_to_Networks.pdf"],
-      ["CCNA II", "certificates/KeziahTisher-CCNA%20II.pdf"],
-      ["CCNA III", "certificates/KeziahTisher-CCNA%20III.pdf"],
-      ["Network Setup", "certificates/KeziahTisher-Network%20Setup.pdf"],
-      ["Networking Essentials", "certificates/Networking_Essentials_certificate.pdf"],
-      ["Fortinet Cybersecurity and Cloud Fundamentals", "certificates/Fortinet%20Cybersecurity%20and%20Cloud%20Fundamentals%201.0.pdf"],
-      ["CyberHer Africa SOC Operations", "certificates/CyberHer%20Africa%20SOC%20Operations.pdf"],
-      ["Security Analyst Cyber Shujaa", "certificates/SECURITY%20ANALYST%20CYBER%20SHUJAA.pdf"],
-      ["Data Protection", "certificates/DATA%20PROTECTION%20CERTIFICATE.pdf"],
-      ["Data Governance", "certificates/Data%20Governance%20Certificate.pdf"],
-      ["Coursera Technical Support Fundamentals", "certificates/Coursera%20Technical%20support%20Fundamentals.pdf"],
-      ["Coursera Technical Fundamentals", "certificates/technical%20fundamentals%20coursera.pdf"],
-      ["Coursera Bits and Bytes", "certificates/bits%20and%20bytes%20coursera.pdf"]
+      ["Security Analyst Cyber Shujaa", "certificates/SECURITY%20ANALYST%20CYBER%20SHUJAA.pdf", "featured-wide featured-tall"],
+      ["CCNA: Introduction to Networks", "certificates/CCNA-_Introduction_to_Networks.pdf", "featured-wide"],
+      ["CyberHer Africa SOC Operations", "certificates/CyberHer%20Africa%20SOC%20Operations.pdf", "featured-tall"],
+      ["Data Protection", "certificates/DATA%20PROTECTION%20CERTIFICATE.pdf", ""],
+      ["Fortinet Cybersecurity and Cloud Fundamentals", "certificates/Fortinet%20Cybersecurity%20and%20Cloud%20Fundamentals%201.0.pdf", "featured-wide"],
+      ["CCNA II", "certificates/KeziahTisher-CCNA%20II.pdf", ""],
+      ["CCNA III", "certificates/KeziahTisher-CCNA%20III.pdf", ""],
+      ["Network Setup", "certificates/KeziahTisher-Network%20Setup.pdf", ""],
+      ["Networking Essentials", "certificates/Networking_Essentials_certificate.pdf", "featured-wide"],
+      ["Data Governance", "certificates/Data%20Governance%20Certificate.pdf", ""],
+      ["Coursera Technical Support Fundamentals", "certificates/Coursera%20Technical%20support%20Fundamentals.pdf", ""],
+      ["Coursera Technical Fundamentals", "certificates/technical%20fundamentals%20coursera.pdf", ""],
+      ["Coursera Bits and Bytes", "certificates/bits%20and%20bytes%20coursera.pdf", ""]
     ];
-    const track = document.getElementById("track");
+    const grid = document.getElementById("grid");
     const viewer = document.getElementById("viewer");
-    function card(name, src, hidden) {
-      const node = document.createElement("article");
-      node.className = "cert-node";
-      if (hidden) node.setAttribute("aria-hidden", "true");
+    certs.forEach(([name, src, feature]) => {
+      const item = document.createElement("article");
+      item.className = "bento-item " + feature;
       const title = document.createElement("strong");
       title.textContent = name;
       const button = document.createElement("button");
       button.className = "view";
       button.type = "button";
       button.textContent = "View";
-      if (!hidden) {
-        button.addEventListener("click", () => {
-          track.querySelectorAll(".cert-node").forEach((item) => item.classList.remove("is-open"));
-          node.classList.add("is-open");
-          viewer.classList.add("is-open");
-          viewer.replaceChildren();
-          const frame = document.createElement("iframe");
-          frame.src = src + "#view=FitH";
-          frame.title = name;
-          viewer.append(frame);
-          viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      } else {
-        button.tabIndex = -1;
-      }
-      node.append(title, button);
-      return node;
-    }
-    certs.forEach(([name, src]) => track.append(card(name, src, false)));
-    certs.forEach(([name, src]) => track.append(card(name, src, true)));
+      button.addEventListener("click", () => {
+        grid.querySelectorAll(".bento-item").forEach((node) => node.classList.remove("is-open"));
+        item.classList.add("is-open");
+        viewer.classList.add("is-open");
+        viewer.replaceChildren();
+        const frame = document.createElement("iframe");
+        frame.src = src + "#view=FitH";
+        frame.title = name;
+        viewer.append(frame);
+        viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      item.append(title, button);
+      grid.append(item);
+    });
   </script>
 </body>
 </html>
