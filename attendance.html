@@ -1,3 +1,5 @@
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
-    :root { --black: #050806; --green-neon: #3dff8a; --orange: #f07a2a; --ink: #d8ffe8; }
+    :root { --black: #050806; --green-neon: #3dff8a; --orange: #f07a2a; --red: #e23d3d; --ink: #d8ffe8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { min-height: 100vh; color: var(--ink); font-family: "Share Tech Mono", monospace; background: var(--black); }
     .landscape { position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -20,27 +22,23 @@
     .btn { font: 600 12px "Share Tech Mono", monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
       padding: 10px 14px; margin: 4px; border: 1px solid #050806; border-radius: 8px; background: #d8ffe8; color: #050806; }
     .btn:is(:hover,:focus-visible), .btn[aria-current="page"] { background: var(--green-neon); }
-    main { position: relative; z-index: 2; width: min(40rem, 94vw); margin: 0 auto 4rem; text-align: center; }
-    h1 { font-family: Orbitron, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--green-neon); font-size: clamp(1.15rem, 3vw, 1.6rem); }
-    .peel-container { position: relative; width: 320px; height: 220px; margin: 60px auto; }
-    .peel-card {
-      position: absolute; width: 100%; height: 100%; background: #0b1f14; color: var(--ink);
-      border: 1px solid rgba(61,255,138,.4); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,.28);
-      display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 16px; text-align: left;
-      transition: transform .4s cubic-bezier(.4,0,.2,1), z-index 0s linear .2s; cursor: pointer;
-    }
-    .peel-card:nth-child(1) { z-index: 3; }
-    .peel-card:nth-child(2) { z-index: 2; transform: scale(.95) translateY(10px); }
-    .peel-card:nth-child(3) { z-index: 1; transform: scale(.9) translateY(20px); }
-    .peel-card:nth-child(n + 4) { opacity: 0; pointer-events: none; }
-    .peel-card:nth-child(1):hover { transform: translateX(-140px) rotate(-12deg); box-shadow: -15px 15px 30px rgba(0,0,0,.35); }
-    .peel-card strong { font-family: Orbitron, sans-serif; font-size: .9rem; font-weight: 500; }
-    .view { margin-top: 12px; font: 600 12px "Share Tech Mono", monospace; letter-spacing: .1em; text-transform: uppercase;
-      background: var(--green-neon); color: #050806; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-    .next { font: 600 12px "Share Tech Mono", monospace; letter-spacing: .12em; text-transform: uppercase;
-      background: var(--green-neon); color: #050806; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
-    .next:hover { background: var(--orange); }
-    .viewer { display: none; height: 70vh; margin-top: 1rem; border-radius: 12px; overflow: hidden; background: #fff; }
+    main { position: relative; z-index: 2; width: min(68rem, 96vw); margin: 0 auto 4rem; }
+    h1 { font-family: Orbitron, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--green-neon); font-size: clamp(1.15rem, 3vw, 1.6rem); margin-bottom: .4rem; }
+    .filmstrip-container { overflow: hidden; width: 100%; padding: 28px 0 40px; }
+    .filmstrip-track { display: flex; gap: 20px; width: max-content; animation: scrollTrack 40s linear infinite; }
+    .filmstrip-container:hover .filmstrip-track { animation-play-state: paused; }
+    .cert-node { width: 280px; height: 210px; background: #07140c; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,.35); display: flex; flex-direction: column; transition: transform .3s ease, opacity .3s ease; }
+    .flag { height: 54px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      background: linear-gradient(90deg, var(--green-neon) 0 18px, transparent 18px), repeating-linear-gradient(115deg, #12351f 0 10px, #0b1f14 10px 20px);
+      border-bottom: 2px solid var(--orange); color: var(--green-neon); font-family: Orbitron, sans-serif; font-size: 11px; letter-spacing: .16em; }
+    .flag i { width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 12px solid var(--red); }
+    .body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+    .cert-node strong { font-size: .82rem; font-weight: 500; line-height: 1.35; }
+    .view { align-self: flex-start; font: 600 12px "Share Tech Mono", monospace; letter-spacing: .1em; text-transform: uppercase; background: var(--green-neon); color: #050806; border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+    .filmstrip-track:hover .cert-node { opacity: .5; }
+    .filmstrip-track .cert-node:hover { opacity: 1; transform: scale(1.08); box-shadow: 0 10px 25px rgba(240,122,42,.28); }
+    @keyframes scrollTrack { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .viewer { display: none; height: 72vh; margin-top: .4rem; border-radius: 12px; overflow: hidden; background: #fff; }
     .viewer.is-open { display: block; }
     .viewer iframe { width: 100%; height: 100%; border: 0; }
   </style>
@@ -59,8 +57,7 @@
   </header>
   <main>
     <h1>Completion Certificates</h1>
-    <div class="peel-container" id="stack"></div>
-    <button class="next" id="next" type="button">Next certificate</button>
+    <div class="filmstrip-container"><div class="filmstrip-track" id="track"></div></div>
     <div class="viewer" id="viewer"></div>
   </main>
   <script>
@@ -79,34 +76,40 @@
       ["Coursera Technical Fundamentals", "certificates/technical%20fundamentals%20coursera.pdf"],
       ["Coursera Bits and Bytes", "certificates/bits%20and%20bytes%20coursera.pdf"]
     ];
-    const stack = document.getElementById("stack");
+    const track = document.getElementById("track");
     const viewer = document.getElementById("viewer");
-    certs.forEach(([name, src]) => {
-      const card = document.createElement("article");
-      card.className = "peel-card";
+    function card(name, src, hidden) {
+      const node = document.createElement("article");
+      node.className = "cert-node";
+      if (hidden) node.setAttribute("aria-hidden", "true");
+      const flag = document.createElement("div");
+      flag.className = "flag";
+      flag.innerHTML = "<i></i> CTF // " + String(certs.findIndex((item) => item[0] === name) + 1).padStart(2, "0");
+      const body = document.createElement("div");
+      body.className = "body";
       const title = document.createElement("strong");
       title.textContent = name;
       const button = document.createElement("button");
       button.className = "view";
       button.type = "button";
       button.textContent = "View";
-      button.addEventListener("click", (event) => {
-        event.stopPropagation();
-        viewer.classList.add("is-open");
-        viewer.replaceChildren();
-        const frame = document.createElement("iframe");
-        frame.src = src + "#view=FitH";
-        frame.title = name;
-        viewer.append(frame);
-      });
-      card.append(title, button);
-      card.addEventListener("click", () => stack.append(card));
-      stack.append(card);
-    });
-    document.getElementById("next").addEventListener("click", () => {
-      const front = stack.querySelector(".peel-card");
-      if (front) stack.append(front);
-    });
+      if (!hidden) {
+        button.addEventListener("click", () => {
+          viewer.classList.add("is-open");
+          viewer.replaceChildren();
+          const frame = document.createElement("iframe");
+          frame.src = src + "#view=FitH";
+          frame.title = name;
+          viewer.append(frame);
+        });
+      } else button.tabIndex = -1;
+      body.append(title, button);
+      node.append(flag, body);
+      return node;
+    }
+    certs.forEach(([name, src]) => track.append(card(name, src, false)));
+    certs.forEach(([name, src]) => track.append(card(name, src, true)));
   </script>
 </body>
 </html>
+```
