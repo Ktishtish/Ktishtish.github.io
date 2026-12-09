@@ -1,1 +1,124 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completion Certificates | Keziah Tisher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #050806;
+      --green-neon: #3dff8a;
+      --orange: #f07a2a;
+      --ink: #d8ffe8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Share Tech Mono", monospace;
+      background: var(--black);
+    }
+    .landscape {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(240, 122, 42, 0.16), transparent 22%),
+        radial-gradient(circle at 86% 12%, rgba(226, 61, 61, 0.14), transparent 20%),
+        linear-gradient(#020403 0%, #07140c 58%, #050806 100%);
+    }
+    header { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 1.4rem 1.6rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+    .btn {
+      font-family: "Share Tech Mono", monospace;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+      padding: 10px 14px; margin: 4px;
+      border: 1px solid #050806; border-radius: 8px;
+      background: #d8ffe8; color: #050806; white-space: nowrap;
+    }
+    .btn:is(:hover, :focus-visible), .btn[aria-current="page"] { background: var(--green-neon); }
+    main { position: relative; z-index: 2; width: min(52rem, 94vw); margin: 0 auto 4rem; }
+    h1 {
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(1.2rem, 3.4vw, 1.8rem);
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--green-neon); margin: 0.4rem 0 1.4rem;
+    }
+    .certs { list-style: none; display: grid; gap: 0.8rem; }
+    .cert {
+      border: 1px solid rgba(61, 255, 138, 0.45);
+      border-radius: 12px;
+      background: rgba(5, 8, 6, 0.78);
+      overflow: hidden;
+    }
+    .cert-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.9rem 1rem;
+    }
+    .view {
+      flex: 0 0 auto;
+      font-family: "Share Tech Mono", monospace;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #050806; background: var(--green-neon);
+      border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+    }
+    .view:hover, .cert.is-open .view { background: var(--orange); }
+    .frame { display: none; height: 78vh; background: #fff; }
+    .cert.is-open .frame { display: block; }
+    .frame iframe { width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true"></div>
+  <header>
+    <nav aria-label="Primary">
+      <a class="btn" href="index.html">Home</a>
+      <a class="btn" href="whoami.html">whoami</a>
+      <a class="btn" href="badges.html">Badges</a>
+      <a class="btn" href="attendance.html" aria-current="page">Completion Certificates</a>
+      <a class="btn" href="projects.html">Projects</a>
+      <a class="btn" href="walkthroughs.html">Walkthroughs</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Completion Certificates</h1>
+    <ul class="certs">
+      <li class="cert"><div class="cert-row"><span>CCNA: Introduction to Networks</span><button class="view" type="button" data-src="certificates/CCNA-_Introduction_to_Networks.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>CCNA II</span><button class="view" type="button" data-src="certificates/KeziahTisher-CCNA%20II.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>CCNA III</span><button class="view" type="button" data-src="certificates/KeziahTisher-CCNA%20III.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Network Setup</span><button class="view" type="button" data-src="certificates/KeziahTisher-Network%20Setup.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Networking Essentials</span><button class="view" type="button" data-src="certificates/Networking_Essentials_certificate.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Fortinet Cybersecurity and Cloud Fundamentals</span><button class="view" type="button" data-src="certificates/Fortinet%20Cybersecurity%20and%20Cloud%20Fundamentals%201.0.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>CyberHer Africa SOC Operations</span><button class="view" type="button" data-src="certificates/CyberHer%20Africa%20SOC%20Operations.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Security Analyst Cyber Shujaa</span><button class="view" type="button" data-src="certificates/SECURITY%20ANALYST%20CYBER%20SHUJAA.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Data Protection</span><button class="view" type="button" data-src="certificates/DATA%20PROTECTION%20CERTIFICATE.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Data Governance</span><button class="view" type="button" data-src="certificates/Data%20Governance%20Certificate.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Coursera Technical Support Fundamentals</span><button class="view" type="button" data-src="certificates/Coursera%20Technical%20support%20Fundamentals.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Coursera Technical Fundamentals</span><button class="view" type="button" data-src="certificates/technical%20fundamentals%20coursera.pdf">View</button></div><div class="frame"></div></li>
+      <li class="cert"><div class="cert-row"><span>Coursera Bits and Bytes</span><button class="view" type="button" data-src="certificates/bits%20and%20bytes%20coursera.pdf">View</button></div><div class="frame"></div></li>
+    </ul>
+  </main>
+  <script>
+    document.querySelectorAll(".view").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".cert");
+        const open = card.classList.contains("is-open");
+        document.querySelectorAll(".cert.is-open").forEach((item) => {
+          item.classList.remove("is-open");
+          item.querySelector(".frame").replaceChildren();
+          item.querySelector(".view").textContent = "View";
+        });
+        if (open) return;
+        const frame = document.createElement("iframe");
+        frame.src = button.dataset.src + "#view=FitH";
+        frame.title = card.querySelector("span").textContent;
+        card.querySelector(".frame").append(frame);
+        card.classList.add("is-open");
+        button.textContent = "Close";
+      });
+    });
+  </script>
+</body>
+</html>
