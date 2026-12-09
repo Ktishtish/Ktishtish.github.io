@@ -11,7 +11,8 @@
     :root { --black: #050806; --green-neon: #3dff8a; --orange: #f07a2a; --ink: #d8ffe8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { min-height: 100vh; color: var(--ink); font-family: "Share Tech Mono", monospace; background: var(--black); }
-    .landscape { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 18% 18%, rgba(240,122,42,.16), transparent 22%), linear-gradient(#020403 0%, #07140c 58%, #050806 100%); }
+    .landscape { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle at 18% 18%, rgba(240,122,42,.16), transparent 22%), linear-gradient(#020403 0%, #07140c 58%, #050806 100%); }
     header { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 1.4rem 1.6rem; }
     nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
     .btn { font: 600 12px "Share Tech Mono", monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 10px 14px; margin: 4px; border: 1px solid #050806; border-radius: 8px; background: #d8ffe8; color: #050806; }
@@ -19,8 +20,9 @@
     main { position: relative; z-index: 2; width: min(64rem, 94vw); margin: 0 auto 4rem; }
     h1 { font-family: Orbitron, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--green-neon); font-size: clamp(1.15rem, 3vw, 1.6rem); }
     .badge-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; max-width: 900px; margin: 28px auto; background: #07140c; padding: 30px; border-radius: 24px; border: 1px solid rgba(61,255,138,.25); }
-    .shimmer-badge { position: relative; background: #0b1f14; border: 1px solid rgba(61,255,138,.35); border-radius: 16px; min-height: 280px; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .3s ease, border-color .3s ease; }
+    .shimmer-badge { position: relative; background: #0b1f14; border: 1px solid rgba(61,255,138,.35); border-radius: 16px; min-height: 280px; overflow: hidden; cursor: pointer; text-decoration: none; color: var(--ink); transition: transform .3s ease, border-color .3s ease; }
     .badge-content { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; padding: 12px; text-align: center; font-size: .78rem; }
+    .badge-content img { width: 88px; height: 88px; object-fit: contain; }
     .shimmer-badge::before { content: ""; position: absolute; top: 0; left: -150%; width: 100%; height: 100%; background: linear-gradient(120deg, transparent 30%, rgba(61,255,138,.15) 40%, rgba(240,122,42,.45) 50%, rgba(61,255,138,.15) 60%, transparent 70%); transform: skewX(-20deg); pointer-events: none; }
     .shimmer-badge:hover { transform: translateY(-4px); border-color: var(--green-neon); }
     .shimmer-badge:hover::before { left: 150%; transition: left .6s ease-in-out; }
@@ -42,7 +44,7 @@
     <h1>Badges</h1>
     <div class="badge-shelf">
       <a class="shimmer-badge" href="https://credentials.academy.itu.int/2006f28a-b34b-40bd-9259-9607f74bc238#acc.U1jw5Gte" target="_blank" rel="noopener"><div class="badge-content">National cybersecurity strategy<br>ITU Academy</div></a>
-      <a class="shimmer-badge" href="https://app.letsdefend.io/my-rewards/detail/7c0a8211-e3f2-4fba-8de0-ee287eed97bb" target="_blank" rel="noopener"><div class="badge-content">LetsDefend<br>SOC Member</div></a>
+      <a class="shimmer-badge" href="https://app.letsdefend.io/my-rewards/detail/7c0a8211-e3f2-4fba-8de0-ee287eed97bb" target="_blank" rel="noopener"><div class="badge-content"><img src="https://app.letsdefend.io/images/hb_logo.svg" alt="LetsDefend">LetsDefend<br>SOC Member</div></a>
       <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9f32fc8e-21c1-4757-b96a-e9969f7e8c9e" data-share-badge-host="https://www.credly.com"></div>CCNA Enterprise</div></div>
       <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="0ffe6e51-1ddc-4fe4-9bda-7c7b15e62a06" data-share-badge-host="https://www.credly.com"></div>CCNA Intro to Networks</div></div>
       <div class="shimmer-badge"><div class="badge-content"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="f56126aa-7f36-45fd-8545-b163183ddc68" data-share-badge-host="https://www.credly.com"></div>CCNA Switching</div></div>
