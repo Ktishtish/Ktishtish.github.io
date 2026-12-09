@@ -27,14 +27,15 @@
     .filmstrip-track { display: flex; gap: 20px; width: max-content; animation: scrollTrack 42s linear infinite; }
     .filmstrip-container:hover .filmstrip-track { animation-play-state: paused; }
     .box { width: 300px; min-height: 240px; background: #07140c; border: 1px solid rgba(61,255,138,.4); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s ease, opacity .3s ease; }
-    .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #12351f; border-bottom: 2px solid var(--orange); font-size: 11px; letter-spacing: .12em; color: var(--green-neon); }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: linear-gradient(90deg, #12351f, #0b1f14); border-bottom: 2px solid var(--orange); font-size: 11px; letter-spacing: .12em; color: var(--green-neon); }
     .diff { color: #050806; background: var(--orange); border-radius: 4px; padding: 2px 6px; }
     .diff.hard { background: var(--red); color: #fff; }
     .screen { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
     .ip { color: var(--green-neon); font-size: .75rem; }
     .box strong { font-size: .86rem; line-height: 1.35; }
-    .meta { font-size: .72rem; }
-    .own { align-self: flex-start; margin-top: auto; font: 600 12px "Share Tech Mono", monospace; background: transparent; color: var(--green-neon); border: 1px solid var(--green-neon); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+    .meta { color: var(--ink); font-size: .72rem; opacity: .85; }
+    .own { align-self: flex-start; margin-top: auto; font: 600 12px "Share Tech Mono", monospace; letter-spacing: .08em;
+      background: transparent; color: var(--green-neon); border: 1px solid var(--green-neon); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
     .box:hover .own { background: var(--green-neon); color: #050806; }
     .filmstrip-track:hover .box { opacity: .45; }
     .filmstrip-track .box:hover { opacity: 1; transform: scale(1.06); }
@@ -46,14 +47,13 @@
     .fx-44:is(:hover, :focus-visible) { animation: btn-shake .4s linear infinite; }
     @keyframes btn-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
     .viewer iframe { width: 100%; height: 100%; border: 0; }
-    @media (prefers-reduced-motion: reduce) { .fx-44:is(:hover, :focus-visible) { animation: none; } }
   </style>
 </head>
 <body>
   <div class="landscape" aria-hidden="true"></div>
   <header>
     <nav aria-label="Primary">
-      <a class="btn" href="index.html">Home</a>
+      <a class="btn" href="index.html">/cd home</a>
       <a class="btn" href="whoami.html">whoami</a>
       <a class="btn" href="badges.html">Badges</a>
       <a class="btn" href="attendance.html" aria-current="page">Completion Certificates</a>
